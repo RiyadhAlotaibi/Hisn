@@ -16,7 +16,13 @@
 
 Hisn watches your folders, plants decoy files that nothing should ever touch, and scores what it sees: content that suddenly turns random, headers that no longer match their file type, files renamed to `.locked`, ransom notes appearing, bursts of rewrites and commands that wipe your shadow copies. When the score crosses a critical threshold it tells you which process did it and, if you ask it to, suspends or kills that process. Every event goes to a JSONL log that turns into a standalone HTML incident report.
 
-<!-- DEMO_IMAGE -->
+<p align="center">
+  <img src="docs/demo.jpg" width="94%" alt="hisn demo stopping a simulated ransomware attack"/>
+</p>
+
+<p align="center">
+  <img src="docs/report.jpg" width="94%" alt="Hisn HTML incident report"/>
+</p>
 
 ## Contents
 
