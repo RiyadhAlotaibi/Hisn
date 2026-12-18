@@ -1,0 +1,41 @@
+
+  HISN  ransomware early warning and response
+  v0.1.0  demo
+
+  > a safe simulator will "encrypt" files it generates in a temporary folder
+  folder     C:\Users\demo\AppData\Local\Temp\hisn-demo-20261218-232435-13576\victim
+  respond    kill (limited to the simulator process)
+  log        C:\Users\demo\AppData\Local\Temp\hisn-demo-20261218-232435-13576\events.jsonl
+  files      24 generated samples, 4 canaries
+
+  23:24:35.561  watching 1 folder(s), 4 canaries, respond=kill
+  [simulator] encrypting 000_passwords.docx
+  [simulator] dropped README_DECRYPT_FILES.txt
+  [simulator] encrypting 00_bank_statement_2026.pdf
+  23:24:36.727  CRITICAL  canary                  000_passwords.docx                  canary content modified  score 100
+  23:24:36.736  [CRITICAL ALERT]  score 100 in 10s window, signals: canary, no process attributed yet
+  23:24:36.736  no process attributed yet, cannot kill (keep watching)
+  23:24:36.736  HIGH      known_ransom_extension  000_passwords.docx.locked           renamed to .locked  score 135
+  23:24:36.745  MEDIUM    entropy_spike           000_passwords.docx.locked           entropy 4.54 -> 7.98 bits/byte  score 150
+  23:24:36.745  MEDIUM    magic_mismatch          000_passwords.docx.locked           header is not a valid .docx  score 170
+  23:24:36.752  HIGH      ransom_note             README_DECRYPT_FILES.txt            ransom note file name  score 220
+  [simulator] encrypting budget_02.xlsx
+  23:24:37.034  CRITICAL  canary                  00_bank_statement_2026.pdf          canary content modified  score 320
+  23:24:37.034  HIGH      known_ransom_extension  00_bank_statement_2026.pdf.locked   renamed to .locked  score 355
+  23:24:37.046  MEDIUM    entropy_spike           00_bank_statement_2026.pdf.locked   entropy 4.55 -> 7.98 bits/byte  score 370
+  23:24:37.046  MEDIUM    magic_mismatch          00_bank_statement_2026.pdf.locked   header is not a valid .pdf  score 390
+  [simulator] encrypting budget_10.xlsx
+  23:24:37.354  MEDIUM    entropy_spike           budget_02.xlsx                      entropy 4.32 -> 8.00 bits/byte  score 405
+  23:24:37.359  [RESPONSE]  killed hisn.exe (pid 20136): terminated (done)
+  23:24:37.359  MEDIUM    magic_mismatch          budget_02.xlsx                      header is not a valid .xlsx  score 425
+  23:24:37.359  HIGH      known_ransom_extension  budget_02.xlsx.locked               renamed to .locked  score 460
+  23:24:37.384  MEDIUM    magic_mismatch          budget_10.xlsx                      header is not a valid .xlsx  score 460
+  23:24:38.987  session ended: 13 signal(s), 1 alert(s), peak score 460, 1 response(s)
+
+  DEMO SUMMARY
+  encrypted  3 of 28 files before the attack ended
+  detected   first signal +0.56s after the simulator was launched
+  critical   +0.57s after launch, peak score 460
+  response   kill hisn.exe (pid 20136), the simulator process
+  report     docs/sample-report.html
+

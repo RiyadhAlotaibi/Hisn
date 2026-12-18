@@ -1,0 +1,7 @@
+/target/
+*.jsonl
+hisn-demo-*/
+demo/
+*.html
+!docs/sample-report.html
+.claude/
